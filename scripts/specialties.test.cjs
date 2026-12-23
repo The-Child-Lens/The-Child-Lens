@@ -9,14 +9,14 @@ test('all 29 categories have unique IDs and topics',()=>{
  for(const c of catalogue){assert.ok(c.topics.length);assert.equal(new Set(c.topics.map(t=>t.term_id)).size,c.topics.length);}
 });
 test('a broad category does not assign a specific topic',()=>{
- const neurology=category('Neurology / brain & nervous system'),epilepsy=neurology.topics.find(t=>t.label==='Epilepsy and seizures');
+ const neurology=category('Neurology — brain & nervous system'),epilepsy=neurology.topics.find(t=>t.label==='Epilepsy and seizures');
  const org=specialties.enrich({id:'fictional'},catalogue,[{term_id:neurology.term_id,review_status:'source_verified'}]);
  assert.ok(org.specialtyIds.includes(neurology.id));assert.ok(!org.specialtyIds.includes(epilepsy.term_id));
  assert.equal(model.filterRows([org],{focus:[epilepsy.term_id]}).length,0);
 });
 test('shared topic has one ID and broad searches include explicit topic assignments',()=>{
  const newborn=category('Newborn care'),nutrition=category('Nutrition & feeding');
- const a=newborn.topics.find(t=>t.label==='newborn feeding'),b=nutrition.topics.find(t=>t.label==='newborn feeding');
+ const a=newborn.topics.find(t=>t.label==='Newborn feeding'),b=nutrition.topics.find(t=>t.label==='Newborn feeding');
  assert.equal(a.term_id,b.term_id);
  const org=specialties.enrich({id:'fictional'},catalogue,[{term_id:a.term_id,review_status:'curator_reviewed'}]);
  assert.ok(org.specialtyIds.includes(newborn.id));assert.ok(org.specialtyIds.includes(nutrition.id));
