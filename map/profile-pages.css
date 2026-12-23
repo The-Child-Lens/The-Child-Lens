@@ -49,3 +49,5 @@ body.organisation-profile.child-lens{background-color:#f9f6f0;background-image:l
 .organisation-profile.child-lens .profile-panel{border-top:4px solid #409dbf}
 @media(max-width:680px){.organisation-profile .policy-page{width:calc(100% - 2rem);padding-top:1.25rem}.profile-grid,.profile-management,.profile-nearby ul{grid-template-columns:1fr}.profile-heading{align-items:flex-start;gap:.85rem}.profile-heading .organisation-logo{width:56px;height:56px;border-radius:.75rem}.profile-panel,.profile-management{padding:1.25rem}.profile-management{gap:1rem}.profile-sections{gap:0 1rem}.profile-sections a{font-size:.9rem}.profile-introduction{font-size:1.05rem}}
 @media(prefers-reduced-motion:reduce){.organisation-profile .profile-actions>*{transition:none}}
+
+.organisation-profile button.text-link { background: #fff; color: #155050; border: 1px solid currentColor; border-radius: 6px; padding: 8px 12px; cursor: pointer; }
